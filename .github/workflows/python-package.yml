@@ -9,31 +9,31 @@ on:
   pull_request:
     branches: [ "master" ]
 
-jobs:
-  build:
+চাকরি :
+  নির্মাণ :
 
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.9", "3.10", "3.11"]
+    runs-on : ubuntu-latest 
+    কৌশল :
+      fail-fast : false 
+      ম্যাট্রিক্স :
+        পাইথন-সংস্করণ : [ "3.9" , "3.10" , "3.11" ]   
 
-    steps:
-    - uses: actions/checkout@v4
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v3
-      with:
-        python-version: ${{ matrix.python-version }}
-    - name: Install dependencies
-      run: |
+    ধাপসমূহ :
+    - ব্যবহারসমূহ : actions/checkout@v4  
+    - নাম : পাইথন সেট আপ করুন $ { { matrix.python-version } }  
+      ব্যবহারসমূহ : actions/setup-python@v3 
+      সাথে :
+        পাইথন-সংস্করণ : $ { { matrix.python-version } } 
+    নাম : নির্ভরতা ইনস্টল করুন  
+      দৌড় : | 
         python -m pip install --upgrade pip
-        python -m pip install flake8 pytest
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-    - name: Lint with flake8
-      run: |
-        # stop the build if there are Python syntax errors or undefined names
+        p y t h on -m pip install flake8 pytest
+        যদি [ -f requirements.txt ]; তাহলে pip install -r requirements.txt; চালান।
+    নাম : ফ্লেক৮ দিয়ে লিন্ট করুন 
+      দৌড় : |
+        # পাইথন সিনট্যাক্স ত্রুটি বা অনির্ধারিত নাম থাকলে বিল্ড বন্ধ করুন
         flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-        # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
+        # exit-zero সমস্ত ত্রুটিকে সতর্কীকরণ হিসেবে গণ্য করে। গিটহাব এডিটরটি ১২৭ অক্ষর প্রশস্ত।
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
     - name: Test with pytest
       run: |
